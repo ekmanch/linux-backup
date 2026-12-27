@@ -1,0 +1,14 @@
+[Common]
+CornerRadius=12
+ShadowSize=ShadowNone
+ShadowStrength=51
+
+[Style]
+AdjustToDarkThemes=true
+MenuOpacity=70
+TabBGColor=21,21,21
+TabUseHighlightColor=true
+TabsHeight=-10
+ToolBarDrawItemSeparator=true
+UnifiedTabBarKonsole=true
+ViewDrawFocusIndicator=false

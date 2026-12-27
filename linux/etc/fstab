@@ -1,0 +1,22 @@
+# /etc/fstab: static file system information.
+#
+# Use 'blkid' to print the universally unique identifier for a device; this may
+# be used with UUID= as a more robust way to name devices that works even if
+# disks are added and removed. See fstab(5).
+#
+# <file system>             <mount point>  <type>  <options>  <dump>  <pass>
+UUID=42E2-4E33                              /boot         vfat    umask=0077                                                                           0 2 
+UUID=24795045-be41-4262-867a-16b22235c919   /             btrfs   subvol=/@,noatime,compress=zstd:1                                                    0 0 
+UUID=24795045-be41-4262-867a-16b22235c919   /home         btrfs   subvol=/@home,noatime,compress=zstd:1                                                0 0 
+UUID=24795045-be41-4262-867a-16b22235c919   /root         btrfs   subvol=/@root,noatime,compress=zstd:1                                                0 0 
+UUID=24795045-be41-4262-867a-16b22235c919   /srv          btrfs   subvol=/@srv,noatime,compress=zstd:1                                                 0 0 
+UUID=24795045-be41-4262-867a-16b22235c919   /var/cache    btrfs   subvol=/@cache,noatime,compress=zstd:1                                               0 0 
+UUID=24795045-be41-4262-867a-16b22235c919   /var/tmp      btrfs   subvol=/@tmp,noatime,compress=zstd:1                                                 0 0 
+UUID=24795045-be41-4262-867a-16b22235c919   /var/log      btrfs   subvol=/@log,noatime,compress=zstd:1                                                 0 0 
+UUID=5efb7b82-3a0e-438e-a838-347732f22526   /mnt/media    ext4    noatime,nofail                                                                       0 2 
+UUID=987d48e4-0075-4488-9bcd-5f2abfc729b9   /mnt/games    ext4    nofail                                                                               0 0
+UUID=1d1f84d8-29b9-4ca4-ad5d-1104a65d616f   /mnt/media2   ext4    nofail                                                                               0 0
+tmpfs                                       /tmp          tmpfs   noatime,mode=1777                                                                    0 0 
+
+# /mnt/roon which is the Roon ROCK SMB server running from Intel NUC
+//192.168.0.11/Data                         /mnt/roon     cifs    guest,vers=2.0,uid=1000,gid=1000,iocharset=utf8,x-systemd.automount,_netdev,nofail   0 0 

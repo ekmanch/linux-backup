@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Id": "minimizeall",
+        "Name": "Minimize All Windows",
+        "Description": "Minimizes all windows on screen edge trigger",
+        "Version": "1.0"
+    }
+}

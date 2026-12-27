@@ -1,0 +1,29 @@
+[misc]
+# Skip firmware updates entirely - review these manually via fwupdmgr instead
+disable = ["firmware", "flutter", "cargo"]
+
+# Ask before running (set true if you want it fully unattended)
+assume_yes = false
+
+# Remove old/unused package files after updating
+cleanup = true
+
+[firmware]
+# Safety net: even if the firmware step ever runs, only show what's
+# available - never actually flash anything
+upgrade = false
+
+[linux]
+# Reproduces Cachy-Update's "check Arch news before upgrading" behavior
+show_arch_news = true
+
+# Must be explicit: autodetect never picks Shelly (falls back to pacman = repo-only)
+arch_package_manager = "paru"
+
+[flatpak]
+use_sudo = false
+
+[git]
+# External clones: ff-only pull of the tracked branch
+repos = ["/mnt/media/github/external/*/"]
+fallback_to_fetch_default = true

@@ -1,0 +1,11 @@
+set completion-ignore-case on
+
+# Ctrl+Backspace deletes previous word
+"\C-h": backward-kill-word
+
+# Ctrl+Delete deletes next word
+"\e[3;5~": kill-word
+
+# Ctrl+Left / Ctrl+Right move by word
+"\e[1;5D": backward-word
+"\e[1;5C": forward-word

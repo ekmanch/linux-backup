@@ -1,0 +1,14 @@
+[Libinput][1133][50504][Logitech USB Receiver Consumer Control]
+ScrollFactor=1
+
+[Libinput][1133][50504][Logitech USB Receiver Mouse]
+MiddleButtonEmulation=true
+ScrollFactor=1
+
+[Libinput][1133][50504][OL virtual mouse]
+ScrollFactor=1
+
+[Mouse]
+X11LibInputXAccelProfileFlat=true
+cursorSize=32
+cursorTheme=Bibata-Modern-Classic
