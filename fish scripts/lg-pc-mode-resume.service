@@ -1,12 +1,12 @@
 [Unit]
-Description=Re-apply LG TV PC mode after resume
+Description=Turn on the LG TV and switch it to the PC input after resume
 After=suspend.target hibernate.target hybrid-sleep.target
 
 [Service]
 Type=oneshot
 User=christian
 Environment=HOME=/home/christian
-ExecStart=/home/christian/.local/bin/lg-pc-mode.fish
+ExecStart=/home/christian/.local/bin/lg-pc-mode.fish --take-over
 
 [Install]
 WantedBy=suspend.target hibernate.target hybrid-sleep.target

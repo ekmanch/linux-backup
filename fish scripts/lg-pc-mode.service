@@ -1,10 +1,10 @@
 [Unit]
-Description=Set LG TV HDMI input to PC mode
+Description=Turn on the LG TV and switch it to the PC input in PC mode
 After=default.target
 
 [Service]
 Type=oneshot
-ExecStart=%h/.local/bin/lg-pc-mode.fish
+ExecStart=%h/.local/bin/lg-pc-mode.fish --take-over
 # Script does its own retrying, so no Restart= needed.
 
 [Install]
