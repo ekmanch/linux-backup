@@ -1,0 +1,1094 @@
+\documentclass[10pt]{article}
+
+% ---------- Fonts ----------
+\usepackage{fontspec}
+\setmainfont{Carlito}
+\newfontfamily\monofont{DejaVu Sans Mono}
+
+% ---------- Page geometry ----------
+\usepackage[a4paper,margin=2.1cm,top=2.4cm,bottom=2.6cm]{geometry}
+
+% ---------- No first-line paragraph indent (this doc uses spacing, not indent, to separate paragraphs) ----------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{4em}
+
+% ---------- Color palette (CachyOS teal + slate) ----------
+\usepackage[table]{xcolor}
+\definecolor{cachyteal}{HTML}{0FA3A3}
+\definecolor{cachydark}{HTML}{16211F}
+\definecolor{slate}{HTML}{263238}
+\definecolor{slatelight}{HTML}{455A64}
+\definecolor{panelgray}{HTML}{F4F6F6}
+\definecolor{termbg}{HTML}{1C2128}
+\definecolor{termwhite}{HTML}{D7DBE2}
+\definecolor{termcomment}{HTML}{7C8492}
+\definecolor{warnbg}{HTML}{FFF4E5}
+\definecolor{warnbar}{HTML}{D98324}
+\definecolor{tipbg}{HTML}{E8F7F4}
+\definecolor{tipbar}{HTML}{0FA3A3}
+\definecolor{rulegray}{HTML}{D8E0DF}
+\definecolor{archblue}{HTML}{1793D0}
+
+% ---------- Misc packages ----------
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\tcbuselibrary{breakable,skins,listings}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{longtable}
+\usepackage{amssymb}
+\usepackage{xurl}
+\usepackage{hyperref}
+\urlstyle{tt}
+\usepackage{graphicx}
+\graphicspath{{./}{graphics/}}
+\usepackage{needspace}
+\usepackage{textcomp}
+\usepackage{multicol}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=cachyteal,
+  urlcolor=cachyteal,
+  citecolor=cachyteal,
+  pdftitle={CachyOS Complete Install Guide},
+  pdfauthor={christian},
+  bookmarksopen=true,
+  bookmarksopenlevel=1,
+  bookmarksnumbered=true,
+  bookmarksdepth=3,
+  pdfpagemode=UseOutlines
+}
+
+% ---------- Section styling ----------
+\titleformat{\section}
+  {\normalfont\Large\bfseries\color{slate}}
+  {\colorbox{cachyteal}{\makebox[1.05cm]{\color{white}\thesection}}}
+  {0.4em}{}
+\titlespacing*{\section}{0pt}{1.6em}{1.0em}
+
+\titleformat{\subsection}
+  {\normalfont\large\bfseries\color{slatelight}}
+  {\textcolor{cachyteal}{\thesubsection}}
+  {0.6em}{}
+\titlespacing*{\subsection}{0pt}{1.3em}{0.6em}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\bfseries\color{slatelight}}
+  {}
+  {0em}{}
+\titlespacing*{\subsubsection}{0pt}{1.0em}{0.4em}
+
+% ---------- Numbered steps: like \subsubsection*, but also listed in the PDF sidebar ----------
+\newcounter{step}
+\newcommand{\step}[1]{%
+  \stepcounter{step}%
+  \subsubsection*{\pdfbookmark[3]{#1}{step.\arabic{step}}#1}}
+
+% ---------- Headers / footers ----------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{slatelight}CachyOS Complete Install Guide}
+\fancyhead[R]{\small\color{slatelight}christian @ ekmanch}
+\fancyfoot[C]{\small\color{slatelight}\thepage}
+\setlength{\headheight}{20pt}
+
+\fancypagestyle{plain}{
+  \fancyhf{}
+  \fancyfoot[C]{\small\color{slatelight}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ---------- List tweaks ----------
+\setlist[itemize]{leftmargin=1.4em, topsep=2pt, itemsep=2pt}
+\setlist[enumerate]{leftmargin=1.6em, topsep=2pt, itemsep=3pt}
+
+% ---------- Terminal command box ----------
+\lstdefinelanguage{term}{
+  morecomment=[l]{\#},
+  commentstyle=\color{termcomment}\itshape,
+  basicstyle=\ttfamily\small\color{termwhite},
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  upquote=true,
+}
+\newtcblisting{term}{
+  colback=termbg, colframe=termbg, boxrule=0pt, arc=2.5mm,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  listing only,
+  listing options={language=term},
+  before skip=8pt, after skip=10pt,
+  enhanced,
+}
+
+% ---------- Note / Tip / Warning boxes ----------
+\newtcolorbox{tip}{
+  breakable, enhanced, colback=tipbg, colframe=tipbar,
+  boxrule=0pt, leftrule=3pt, arc=1mm,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=8pt, after skip=10pt,
+  fontupper=\small
+}
+\newtcolorbox{warn}{
+  breakable, enhanced, colback=warnbg, colframe=warnbar,
+  boxrule=0pt, leftrule=3pt, arc=1mm,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  before skip=8pt, after skip=10pt,
+  fontupper=\small
+}
+
+% ---------- inline code ----------
+\newcommand{\code}[1]{\texttt{\small #1}}
+
+
+\begin{document}
+
+% =========================================================
+% TITLE PAGE
+% =========================================================
+\thispagestyle{empty}
+\begin{center}
+\vspace*{\fill}
+\includegraphics[width=3.2cm]{cachyos.png}\\[0.6cm]
+{\fontsize{34}{40}\selectfont\color{slate}\bfseries CachyOS}\\[0.4cm]
+{\large\color{slatelight}powered by\ \raisebox{-0.15em}{\includegraphics[height=0.9em]{arch.png}}\ \textcolor{archblue}{\bfseries arch}}\\[1.4cm]
+{\fontsize{18}{22}\selectfont\color{cachyteal}\bfseries Complete Installation \& Setup Guide}\\[1.0cm]
+{\Large\color{slatelight}Clean install \(\cdot\) Limine \(\cdot\) Btrfs \(\cdot\) Snapper \(\cdot\) KDE Plasma}\\[0.3cm]
+{\large\color{cachyteal}firewall configuration \(\cdot\) CachyOS Tweaks \(\cdot\) full desktop \& app restore}\\[1.7cm]
+{\color{rulegray}\rule{7cm}{0.6pt}}\\[0.7cm]
+{\large\color{slate}Host: \textbf{ekmanch} \quad\textbullet\quad User: \textbf{christian}}\\[0.3cm]
+{\normalsize\color{slatelight}Personal reference build \(\cdot\) December 2026}\\[1.7cm]
+{\color{cachyteal}\rule{9cm}{2.4pt}}
+\vspace*{\fill}
+\end{center}
+\clearpage
+
+% =========================================================
+% PC SPECIFICATIONS
+% =========================================================
+\thispagestyle{empty}
+\section*{PC Specifications}
+\phantomsection\addcontentsline{toc}{section}{PC Specifications}
+\vspace{0.3cm}
+
+\renewcommand{\arraystretch}{1.6}
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries\color{slate}}m{3.6cm}X@{}}
+\rowcolor{panelgray} GPU & ASUS RTX 4070 SUPER DUAL EVO OC 12GB \newline
+\small\color{slatelight}ASUS Dual GeForce RTX 4070 SUPER EVO OC graphics card, PCI Express 4.0, 12GB GDDR6X \\
+CPU & AMD Ryzen 7 7800X3D Tray \newline
+\small\color{slatelight}Socket AM5, 8-Core, 16-Thread, 4.2/5.0\,GHz, 120W, Tray \\
+\rowcolor{panelgray} AIO & Corsair iCUE H150i ELITE RGB, 360mm \newline
+\small\color{slatelight}CPU cooler, 360mm radiator, LGA 115x/1200/1700, AM4/AM5 \\
+RAM & Kingston FURY Beast DDR5 6000MT/s, 32GB \newline
+\small\color{slatelight}2x16GB, AMD EXPO, CL36 \\
+\rowcolor{panelgray} Storage 1 & Kingston FURY Renegade PCIe M.2, 2TB \newline
+\small\color{slatelight}PCIe 4.0, 7300/7000\,MB/s \\
+Storage 2 & Kingston FURY Renegade PCIe M.2, 2TB \newline
+\small\color{slatelight}PCIe 4.0, 7300/7000\,MB/s \\
+\rowcolor{panelgray} Motherboard & ASUS TUF GAMING B650M-PLUS WIFI \newline
+\small\color{slatelight}Socket AM5, Ryzen 7000, Micro ATX, PCIe 5.0, DDR5, 14 power steps, USB 3.2 Gen 2x2 Type-C, WiFi 6, Aura Sync \\
+PSU & Corsair RMe Series RM750e, Gold \newline
+\small\color{slatelight}ATX12V v2.4, 80 PLUS Gold, fully modular, incl. 12VHPWR GPU cable \\
+\rowcolor{panelgray} Case Fans & Arctic P12 PWM PST, Black \newline
+\small\color{slatelight}120mm \(-\) 2 intake (case bottom), 1 exhaust (case back) \\
+Case & Lian Li A3 / Mesh / mATX, Black \newline
+\small\color{slatelight}Width 194mm \(\cdot\) Depth 443mm \(\cdot\) Height 306mm \\
+\end{tabularx}
+\end{center}
+\clearpage
+
+% =========================================================
+% PARTITION TABLE
+% =========================================================
+\thispagestyle{empty}
+\section*{Partition Table}
+\phantomsection\addcontentsline{toc}{section}{Partition Table}
+\vspace{0.1cm}
+{\small\color{slatelight}Two physical 2TB SSD NVMe drives.}
+\vspace{0.4cm}
+
+\renewcommand{\arraystretch}{1.35}
+\arrayrulecolor{rulegray}
+\begin{center}
+\begin{tabular}{|>{\centering\arraybackslash}m{2.1cm}|>{\centering\arraybackslash}m{2.9cm}|>{\centering\arraybackslash}m{1.7cm}|>{\centering\arraybackslash}m{1.7cm}|>{\raggedright\arraybackslash}m{5.6cm}|}
+\hline
+\rowcolor{cachyteal}\color{white}\bfseries Disk & \color{white}\bfseries Name & \color{white}\bfseries Size & \color{white}\bfseries Format & \color{white}\bfseries Mount Point \\
+\hline
+\multirow{9}{*}{\bfseries\color{slate}nvme0n1} & \code{nvme0n1p1} & 4\,GB & FAT32 & \code{/boot} \\
+\cline{2-5}
+ & \multirow{7}{*}{\code{nvme0n1p2}} & \multirow{7}{*}{100\,GB} & \multirow{7}{*}{Btrfs} & \code{/} \\
+\cline{5-5}
+ & & & & \code{/home} \\
+\cline{5-5}
+ & & & & \code{/var/log} \\
+\cline{5-5}
+ & & & & \code{/var/cache} \\
+\cline{5-5}
+ & & & & \code{/root} \\
+\cline{5-5}
+ & & & & \code{/var/tmp} \\
+\cline{5-5}
+ & & & & \code{/srv} \\
+\cline{2-5}
+ & \code{nvme0n1p3} & 1.7\,TB & ext4 & \code{/mnt/media} \\
+\hline
+\multirow{2}{*}{\bfseries\color{slate}nvme1n1} & \code{nvme1n1p1} & 1000\,GB & ext4 & \code{/mnt/games} \\
+\cline{2-5}
+ & \code{nvme1n1p2} & 863\,GB & ext4 & \code{/mnt/media2} \\
+\hline
+\end{tabular}
+\end{center}
+\begin{tip}
+\code{nvme0n1p2} is Btrfs, split into the \code{@}-style subvolumes shown above (\code{@} \(\to\) \code{/}, \code{@home} \(\to\) \code{/home}, and so on). \code{nvme1n1} was fully erased and reformatted to ext4 for bulk storage \(-\) confirm with \code{lsblk -f} if needed.
+\end{tip}
+\clearpage
+
+% =========================================================
+% TOC
+% =========================================================
+\pagestyle{plain}
+\pdfbookmark[1]{Contents}{contents}
+{\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\pagestyle{fancy}
+
+% =========================================================
+\section{Before Install}
+
+\subsection{Back up your files}
+The installer only formats the boot partition and the root partition, which includes \code{/home}. The drives under \code{/mnt} are left alone, so the backup can stay on \code{/mnt/media}, as long as you also push it to GitHub.
+
+\begin{longtable}{@{}p{7.6cm}p{8.6cm}@{}}
+\textbf{Item} & \textbf{Notes} \\
+\hline
+\endhead
+\url{~/.inputrc}, \url{~/.bashrc} & readline key bindings, bash config \\
+\url{~/.config/fish/} & fish config, and the \code{pkg} script with its completions \\
+\url{~/.config/pkg/pkg.conf} & settings for \code{pkg} \\
+\url{~/.config/starship.toml}, \url{~/.config/foot/} & prompt and foot terminal \\
+\url{~/.config/fastfetch/} & config and logos \\
+\url{~/.config/topgrade.toml}, \url{~/.config/arch-update/} & topgrade, cachy-update \\
+\url{~/.config/mpv/} & mpv.conf, input.conf, scripts, ModernZ and thumbfast \\
+\url{~/.config/environment.d/}, \url{~/.config/dxvk/} & DXVK and NVIDIA shader cache \\
+\url{~/.local/share/Steam/steam_dev.cfg} & Steam shader threads \\
+\url{~/.config/wireplumber/} & keeps the HDMI sound output awake \\
+\url{~/.config/systemd/user/} & login chime delay \\
+\url{~/.config/openlogi/} & keyboard and mouse buttons \\
+\url{~/.config/klassy/} & window decoration, including the Catppuccin Mocha preset \\
+\url{~/.local/share/color-schemes/} & KlassyDark\_Darkly \\
+\url{~/.local/share/plasma/look-and-feel/} & archsimpleblue splash screen \\
+\url{~/.local/share/kwin/scripts/} & minimizeall, LogoutPromptAll \\
+\url{~/.local/share/fonts/}, \url{~/.icons/} & fonts and cursors that were installed by hand \\
+\url{/etc/fstab} & for the \code{/mnt} lines only, see section \ref{sec:drives} \\
+\url{/etc/default/limine}, \url{/etc/mkinitcpio.conf} & boot options \\
+\url{/etc/pacman.d/hooks/}, \url{/etc/paru.conf} & pacman hooks, paru settings \\
+\url{/usr/local/bin/gpu-awake} and its service & see section \ref{sec:gpu} \\
+\url{/boot/limine.conf} & for the theme lines only, see section \ref{sec:limine} \\
+\url{~/.ssh/} & SSH keys. Never put these in a public repo \\
+Pictures, documents, videos & anything under \url{/home} worth keeping \\
+\end{longtable}
+
+Save the list of installed packages. Without a file name, it goes to \code{backup\_dir} in \code{pkg.conf}.
+\begin{term}
+pkg backup
+\end{term}
+
+\begin{tip}
+\textbf{Where the backup is:} the \code{linux-backup} repo, in \code{/mnt/media/github/own/}. Home files are under \code{linux/home/}, system files under \code{linux/etc/}, \code{linux/usr/} and \code{linux/boot/}. \\
+\textbf{Not in the repo, so back these up another way:} SSH keys, fonts, cursors, \code{/etc/default/limine} and \code{/etc/mkinitcpio.conf}. \\
+\textbf{Not worth backing up:} \code{\textasciitilde/.aiopylgtv.sqlite}, the TV pairing key, and \code{\textasciitilde/.config/lg-pc-mode/tv-mac}. Section \ref{sec:lg}, steps 4 and 5, creates both again. \\
+\code{kwinrc}, \code{kdeglobals} and Plasma's panel layout are only for looking up old settings. Plasma overwrites them while it runs, so section \ref{sec:desktop} sets things up by hand.
+\end{tip}
+
+\clearpage
+\subsection{Create a bootable USB}
+\begin{enumerate}
+    \item Download the ISO, its \code{.sha256} file and its \code{.sig} file from the CachyOS website.
+    \item In the download folder, set the file name once. Use the name you downloaded:
+    \begin{term}
+set ISO cachyos-desktop-linux-261123.iso
+    \end{term}
+    \item Check the checksum. It should say \code{OK}:
+    \begin{term}
+sha256sum -c $ISO.sha256
+    \end{term}
+    \item Check the signature:
+    \begin{term}
+gpg --keyserver hkps://keys.openpgp.org --recv-key F3B607488DB35A47
+gpg --verify $ISO.sig $ISO
+    \end{term}
+    \begin{tip}
+        Look for \code{Good signature from "CachyOS <admin@cachyos.org>"} and this fingerprint: \\
+        \code{882D CFE4 8E20 51D4 8E25  62AB F3B6 0748 8DB3 5A47} \\
+        The warning that the key is not certified with a trusted signature is expected. It means you haven't marked the key as trusted yourself, which is why the fingerprint is worth comparing.
+    \end{tip}
+    \item Plug in a USB stick and find its name, for example \code{/dev/sda}:
+    \begin{term}
+lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS
+    \end{term}
+    \item Write the ISO. \textbf{This erases the drive}, so replace \code{sdX} with care:
+    \begin{term}
+sudo dd if=$ISO of=/dev/sdX bs=4M status=progress oflag=sync
+    \end{term}
+    \item Check what was written. The result should match the first line of the \code{.sha256} file:
+    \begin{term}
+sudo head -c (stat -c %s $ISO) /dev/sdX | sha256sum
+cat $ISO.sha256
+    \end{term}
+\end{enumerate}
+
+\subsection{Reboot into the installer}
+\begin{enumerate}
+  \item Reboot your PC with the USB stick plugged in.
+  \item Hit \textbf{DEL} on the keyboard (ASUS motherboards) during startup to enter the BIOS.
+  \item Confirm \textbf{UEFI} mode is selected in the Boot tab.
+  \item Confirm \textbf{Secure Boot} is turned \textbf{off} in the Boot tab.
+  \item Select the USB from the boot menu.
+  \item In the boot menu that appears, choose the first option.
+\end{enumerate}
+
+\clearpage
+% =========================================================
+\section{Installation Guide (CachyOS)}
+
+\begin{enumerate}
+  \item In the live environment, check:
+  \begin{enumerate}[label=\alph*)]
+    \item Internet connection works.
+    \item Open a terminal and check which disk/partition you're OK formatting:
+\begin{term}
+lsblk -f
+\end{term}
+  \end{enumerate}
+  \item Click \textbf{Install} in the welcome guide or the desktop icon to start the installer.
+  \item Select \textbf{Limine} as bootloader \(-\) it has great built-in Snapper support.
+  \item Make sure to \textbf{only} edit the disk you are OK with formatting and installing on.
+  \item Make sure to \textbf{only} edit the partitions you are OK with formatting and installing on.
+  \item Create a mount point for \code{/} (root):
+  \begin{enumerate}[label=\alph*)]
+    \item Size: \(\sim\)100\,GB
+    \item Filesystem: \textbf{Btrfs}
+  \end{enumerate}
+  \item Create a mount point for \code{/boot}:
+  \begin{enumerate}[label=\alph*)]
+    \item Size: 4\,GB
+    \item Filesystem: \textbf{efi} if available, else \textbf{FAT32}
+  \end{enumerate}
+  \item Do \textbf{not} create mount points, format, or touch any other partitions here \(-\) that happens in the desktop environment after install.
+  \item Select \textbf{KDE Plasma} as desktop environment.
+  \item At "additional packages", keep the defaults checked:
+  \begin{enumerate}[label=\alph*)]
+    \item CachyOS packages
+    \item CachyOS shell configuration
+    \item base-devel + common packages
+    \item KDE-Desktop
+  \end{enumerate}
+  \item Click next until the installer finishes.
+\end{enumerate}
+
+\begin{warn}
+\textbf{The one mistake to avoid:} formatting the wrong drive. Always positively identify your target disk with \code{lsblk -f} before confirming anything destructive in the installer.
+\end{warn}
+
+\clearpage
+% =========================================================
+\section{After Install}
+
+\subsection{Important first steps}
+
+\step{1. Welcome \& first update}
+Click through the welcome screen, then run a full system update:
+\begin{term}
+cachy-update
+\end{term}
+Reboot the computer and check that everything still works.
+
+\step{2. Snapper retention}
+\begin{enumerate}
+  \item Open \textbf{Btrfs Assistant} \(\to\) \textbf{Snapper Settings}.
+  \item Under \textbf{Snapshot Retention}, set \textbf{Number} to \textbf{30}. Older snapshots are removed once there are more than that.
+  \item Under \textbf{Systemd Unit Settings}, enable only \textbf{Snapper cleanup enabled}. Snapshots are then made by package changes, not on a timer.
+\end{enumerate}
+
+\step{3. Mount the data drives}
+\label{sec:drives}
+Do this early, because the backup is on one of them. Mount that one by hand first. Check the name with \code{lsblk -f}, as drive names can change:
+\begin{term}
+sudo mkdir -p /mnt/media /mnt/games /mnt/media2 /mnt/roon
+sudo mount /dev/nvme0n1p3 /mnt/media
+\end{term}
+Set two shortcuts to the backup. The rest of this guide uses them, in any fish terminal:
+\begin{term}
+set -U REPO /mnt/media/github/own/linux-backup
+set -U CFG $REPO/linux/home
+\end{term}
+Restore \code{pkg}, the package script that the rest of the guide uses:
+\begin{term}
+mkdir -p ~/.config/fish ~/.config/pkg
+cp -r $CFG/.config/fish/{config.fish,functions,completions} ~/.config/fish/
+cp $CFG/.config/pkg/pkg.conf ~/.config/pkg/
+\end{term}
+If \code{pkg} says that \code{paru} is missing, install it once with \code{sudo pacman -S paru}. After that, use \code{pkg} for everything.
+
+Open a new terminal. Then add only the \code{/mnt} lines from the old fstab, and mount them:
+\begin{term}
+pkg install standard cifs-utils starship
+grep -E '/mnt/(media|media2|games|roon)' $REPO/linux/etc/fstab | sudo tee -a /etc/fstab
+sudo systemctl daemon-reload
+sudo findmnt --verify
+sudo mount -a
+\end{term}
+\begin{warn}
+\textbf{Never copy the whole old fstab over the new one.} Formatting gives the root and boot partitions new UUIDs, so the PC would not start. The data drives keep theirs. \\
+\textbf{Keep \code{/boot} as a normal mount}, without \code{x-systemd.automount}. With automount, the Limine hook fails on kernel updates (``Boot path '/boot' is not a FAT32 filesystem'').
+\end{warn}
+\code{/mnt/roon} is the Roon ROCK server's shared folder (\code{//192.168.0.11/Data}). It needs \code{cifs-utils}.
+
+\step{4. Hostname}
+If the installer set another name:
+\begin{term}
+sudo hostnamectl set-hostname ekmanch
+\end{term}
+
+\step{5. Firewall (ufw)}
+\begin{term}
+pkg install standard ufw
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 45454/udp
+sudo systemctl enable --now ufw
+sudo ufw enable
+sudo ufw status verbose
+\end{term}
+UDP port 45454 is for the Devialet widget, which listens for the amplifier's status messages.
+
+If the status shows open ports you don't use, such as KDE Connect, remove them. Use the version that matches how the rule is listed:
+\begin{term}
+sudo ufw delete allow "KDE Connect"
+
+# or, if it is listed by port:
+sudo ufw delete allow 1714:1764/udp
+sudo ufw delete allow 1714:1764/tcp
+\end{term}
+In qBittorrent \(\to\) Preferences \(\to\) Connection, generate a random incoming port (for example 5573), then allow it:
+\begin{term}
+sudo ufw allow 5573/tcp
+sudo ufw allow 5573/udp
+\end{term}
+
+\step{6. CachyOS Hello}
+Under \textbf{Apps/Tweaks} \(\to\) \textbf{Tweaks}, enable:
+\begin{itemize}
+  \item \textbf{Cachy Update}: update icon in the system tray
+  \item \textbf{ananicy-cpp}: gives the app or game in front priority over background processes
+  \item \textbf{Bluetooth}
+  \item \textbf{Bpftune}: tunes network settings while the PC runs, instead of using fixed values
+\end{itemize}
+Under \textbf{Utilities}, run \textbf{Rank mirrors} to find the fastest download servers.
+
+\step{7. Gaming packages}
+Steam, Lutris, Heroic and other launchers, plus Proton-CachyOS and related tools:
+\begin{term}
+pkg install standard cachyos-gaming-applications cachyos-gaming-meta
+\end{term}
+
+\Needspace*{14\baselineskip}
+\step{8. Display}
+In \textbf{System Settings} \(\to\) \textbf{Display Configuration}:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.6cm}X@{}}
+\rowcolor{panelgray} Resolution & 3840\(\times\)2160 at 120\,Hz (shown as 119.88) \\
+Scale & 200\% \\
+\rowcolor{panelgray} HDR and wide color gamut & on \\
+SDR brightness & 200 nits \\
+\rowcolor{panelgray} Adaptive sync (VRR) & Automatic. Needed for vsync to work properly in games \\
+\end{tabularx}
+\end{center}
+
+\step{9. Bluetooth devices}
+Connect the Xbox One controller and the wireless earbuds, and check that both work.
+
+\subsection{Restore configs}
+\label{sec:configs}
+
+\step{1. App and terminal configs}
+\begin{term}
+cp $CFG/{.inputrc,.bashrc} ~/
+cp $CFG/.config/{starship.toml,topgrade.toml,darklyrc} ~/.config/
+cp -r $CFG/.config/{arch-update,dxvk,environment.d,fastfetch,foot} ~/.config/
+cp -r $CFG/.config/{klassy,mpv,openlogi,systemd,wireplumber} ~/.config/
+mkdir -p ~/.local/share
+cp -r $CFG/.local/share/{color-schemes,kwin,plasma} ~/.local/share/
+\end{term}
+Two more steps:
+\begin{term}
+# NVIDIA shader cache is kept off the small root partition
+mkdir -p /mnt/games/.cache/nvidia
+
+# after starting Steam once
+cp $CFG/.local/share/Steam/steam_dev.cfg ~/.local/share/Steam/
+\end{term}
+Log out and in again, so that the environment variables take effect.
+mpv needs a few more files, see section \ref{sec:mpv}.
+
+\Needspace*{10\baselineskip}
+\step{2. Audio}
+The optical cable from the TV to the Devialet Expert Pro 140 runs at 48\,kHz. PipeWire uses 48\,kHz by default and converts everything else to it, so nothing needs to be set. Play something and check the \textbf{RATE} column for the HDMI output:
+\begin{term}
+pw-top
+\end{term}
+Two restored files deal with the time the TV and amplifier need to lock on to the sound:
+\begin{itemize}
+  \item \url{wireplumber.conf.d/51-disable-hdmi-suspend.conf} keeps the HDMI output running, so the first sound isn't cut off.
+  \item \url{plasma-startupsound.service.d/delay.conf} delays the login chime until the output is playing (10 seconds at most), plus 2 seconds. It adds to Plasma's own service, so there is nothing to enable.
+\end{itemize}
+Load and test the chime delay. The chime should play after 2 to 12 seconds:
+\begin{term}
+systemctl --user daemon-reload
+systemctl --user start plasma-startupsound.service
+
+# delay.conf should be listed here
+systemctl --user cat plasma-startupsound.service
+\end{term}
+If the start is still cut off, raise \code{sleep 2} at the end of \code{delay.conf} and reload. If there is no sound at all, check that the login sound is on in Plasma's notification settings.
+
+\Needspace*{12\baselineskip}
+\step{3. GPU kept awake}
+\label{sec:gpu}
+When idle, the RTX 4070 Super drops to 210\,MHz. It then needs about half a second to speed up, so the first desktop switch after a pause stutters. The \code{gpu-awake} service sets a minimum speed (memory 5001\,MHz, core 1200\,MHz) while the screen is unlocked, and returns to automatic when it locks, the PC sleeps or nobody is logged in. In my test on 27 December 2026, the first switch missed 0 frames instead of 22 to 42. The cost is about 29\,W at idle instead of 10\,W.
+\begin{term}
+sudo install -Dm755 $REPO/linux/usr/local/bin/gpu-awake /usr/local/bin/gpu-awake
+sudo install -Dm644 $REPO/linux/etc/systemd/system/gpu-awake.service \
+  /etc/systemd/system/gpu-awake.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now gpu-awake.service
+journalctl -b -u gpu-awake.service
+\end{term}
+The log shows when the speeds were set and reset. The script needs \code{nvidia-smi} (from \code{nvidia-utils}) and \code{gdbus} (from \code{glib2}). With another graphics card, first change the speeds at the top of the script. This lists the ones a card supports:
+\begin{term}
+nvidia-smi -q -d SUPPORTED_CLOCKS
+\end{term}
+To remove it. Stopping the service also puts the speeds back to automatic:
+\begin{term}
+sudo systemctl disable --now gpu-awake.service
+sudo rm /usr/local/bin/gpu-awake /etc/systemd/system/gpu-awake.service
+\end{term}
+
+\step{4. Pacman hooks and paru}
+\begin{term}
+sudo cp $REPO/linux/etc/paru.conf /etc/
+\end{term}
+
+\textbf{Empty download folders.} AUR installs leave empty folders in the package cache, which makes topgrade's cleanup fail (\href{https://gitlab.archlinux.org/pacman/pacman/-/work_items/297}{pacman issue 297}). This hook removes them. Skip it once the issue is fixed.
+\begin{term}
+sudo install -Dm644 $REPO/linux/etc/pacman.d/hooks/zz-remove-empty-download-dirs.hook \
+  /etc/pacman.d/hooks/zz-remove-empty-download-dirs.hook
+
+# clear the ones that are already there
+sudo find /var/cache/pacman/pkg -mindepth 1 -maxdepth 1 -type d \
+  -name 'download-*' -empty -delete
+\end{term}
+If the error comes back, a crashed download may have left a folder with a partial file in it. Look with \code{sudo ls -lA /var/cache/pacman/pkg}, check that pacman isn't running, and delete the folder by hand. If \code{CacheDir} is changed in \code{pacman.conf}, change the path in the hook too.
+
+\textbf{White ChatGPT tray icon.} ChatGPT sends the tray a finished picture, so an icon theme can't change it. This hook replaces the picture after every update:
+\begin{term}
+sudo install -Dm644 -t /usr/local/share/chatgpt-tray \
+  $REPO/linux/usr/local/share/chatgpt-tray/{apply.sh,icon-chatgpt.png}
+sudo install -Dm644 $REPO/linux/etc/pacman.d/hooks/chatgpt-tray-icon.hook \
+  /etc/pacman.d/hooks/chatgpt-tray-icon.hook
+
+# only if chatgpt-desktop is already installed. Then quit and restart ChatGPT
+sudo sh /usr/local/share/chatgpt-tray/apply.sh
+\end{term}
+\begin{itemize}
+  \item \textbf{Icon is blurry after an update:} the code that sets the size has changed, and \code{apply.sh} prints \code{size code changed}. Update the \code{old} and \code{new} lines in the script.
+  \item \textbf{The original icon is back:} check that \code{/usr/lib/chatgpt/resources/icon-chatgpt.png} still exists. ChatGPT may read another file now.
+  \item \textbf{To change the icon:} edit the SVG, make a new PNG (needs \code{librsvg}), then repeat the install. The empty space in the SVG's \code{viewBox} sets how large the logo looks.
+\begin{term}
+rsvg-convert -w 1024 -h 1024 $REPO/icons/system_tray/chatgpt-tray.svg \
+  -o $REPO/linux/usr/local/share/chatgpt-tray/icon-chatgpt.png
+\end{term}
+\end{itemize}
+
+\textbf{Rust cleanup (optional).} Cargo never empties a project's \code{target/} folder, and a new compiler can't reuse old build files. This hook deletes those folders when the \code{rust} package is upgraded:
+\begin{term}
+sudo install -Dm755 $REPO/linux/etc/pacman.d/scripts/rust-clean-targets \
+  /etc/pacman.d/scripts/rust-clean-targets
+sudo install -Dm644 $REPO/linux/etc/pacman.d/hooks/rust-clean-targets.hook \
+  /etc/pacman.d/hooks/rust-clean-targets.hook
+\end{term}
+It looks three levels down in \code{/mnt/media/github/own} (the \code{ROOT=} line in the script), and only deletes \code{target} folders that cargo made, next to a \code{Cargo.toml}. Finished programs in them are deleted too, so copy out any you want to keep. To run it by hand, without being asked first: \code{sudo /etc/pacman.d/scripts/rust-clean-targets}
+
+\textbf{To remove a hook}, delete its file in \code{/etc/pacman.d/hooks/}. To get the original ChatGPT icon back, also reinstall \code{chatgpt-desktop} and delete \code{/usr/local/share/chatgpt-tray/}.
+
+\Needspace*{22\baselineskip}
+\step{5. Limine and boot}
+\label{sec:limine}
+\begin{warn}
+\textbf{Never copy the old limine.conf over the new one.} It lists kernels and snapshots from the old install. Copy only your own lines into the top of the current \code{/boot/limine.conf}.
+\end{warn}
+\begin{term}
+sudo cp $REPO/linux/boot/Arch.jpeg /boot/
+pkg install aur fresh-editor-bin
+sudo fresh /boot/limine.conf
+\end{term}
+The lines to set. Remove any other \code{wallpaper} or \code{term\_foreground} line:
+\begin{term}
+timeout: 1
+interface_resolution: 3840x2160
+term_font_scale: 2x2
+interface_help_hidden: yes
+wallpaper: boot():/Arch.jpeg
+term_foreground: F8F9FA
+\end{term}
+For a faster start, turn off the Plymouth splash screen and use lz4:
+\begin{enumerate}
+  \item In \code{/etc/default/limine}, remove \code{splash} from the kernel command line.
+  \item In \code{/etc/mkinitcpio.conf}, remove \code{plymouth} from \code{HOOKS} and set \code{COMPRESSION="lz4"}.
+  \item Rebuild:
+\begin{term}
+sudo limine-mkinitcpio
+\end{term}
+\end{enumerate}
+
+\clearpage
+\subsection{LG TV: PC mode}
+\label{sec:lg}
+The LG C2 doesn't recognize a Linux PC as a PC, so the input has to be marked as one. This gives 4:4:4 chroma (sharp colored text) and the TV's other PC settings. This was set up with bscpylgtv 0.5.5. 
+
+At boot and when the PC wakes from sleep, a script turns the TV on and switches it to the PC, whatever it was showing. It also turns the PC's screen on, because KDE otherwise keeps it off after sleep until you move the mouse. It then sets the TV's PC flag and gives the input the ``PC'' name and icon. This takes several seconds after waking from sleep.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\small}p{7.2cm}>{\ttfamily\small}X@{}}
+\rowcolor{cachyteal}\color{white}\normalfont\bfseries File in linux-backup/fish scripts & \color{white}\normalfont\bfseries Goes to \\
+lg-pc-mode.fish & \textasciitilde/.local/bin/ \\
+\rowcolor{panelgray} lg-pc-mode-manifest-unsigned.json & \textasciitilde/.config/lg-pc-mode/manifest-unsigned.json \\
+lg-pc-mode.service & \textasciitilde/.config/systemd/user/ \\
+\rowcolor{panelgray} lg-pc-mode-resume.service & /etc/systemd/system/ \\
+\end{tabularx}
+\end{center}
+One more file, \code{\textasciitilde/.config/lg-pc-mode/tv-mac}, is created in step 5. It holds the TV's MAC address and stays out of the repo.
+
+\step{1. Prepare the TV}
+Turn the TV on, then:
+\begin{itemize}
+  \item Check that \textbf{LG Connect Apps} is enabled under Settings \(\to\) All Settings \(\to\) Network.
+  \item Turn on the setting that lets the network start the TV: Settings \(\to\) All Settings \(\to\) General \(\to\) Devices \(\to\) External Devices \(\to\) TV On With Mobile \(\to\) \textbf{Turn on via Wi-Fi}. It's needed with a network cable too. The menu path may differ between webOS versions. Quick Start+ was also on in this setup.
+  \item In the router, reserve the TV's IP address. The pairing key is stored per address, so a new address means pairing again.
+\end{itemize}
+
+\step{2. Install bscpylgtv}
+\begin{term}
+pkg install standard python-pipx
+pipx install bscpylgtv
+\end{term}
+
+\step{3. Copy the script and manifest}
+\begin{term}
+cd "$REPO/fish scripts"
+mkdir -p ~/.local/bin ~/.config/lg-pc-mode ~/.config/systemd/user
+cp lg-pc-mode.fish ~/.local/bin/
+cp lg-pc-mode-manifest-unsigned.json ~/.config/lg-pc-mode/manifest-unsigned.json
+\end{term}
+The script is set to \code{TV\_IP 192.168.0.12} and \code{PORT 2} (HDMI 2). If either has changed, edit the top of the copied script.
+
+\step{4. Pair with the TV}
+Do this before enabling the services. The TV shows a prompt; accept it with the remote.
+\begin{term}
+~/.local/bin/bscpylgtvcommand -p ~/.aiopylgtv.sqlite \
+  -m ~/.config/lg-pc-mode/manifest-unsigned.json 192.168.0.12 get_power_state
+\end{term}
+Run it again. It should now answer without a prompt.
+\begin{itemize}
+  \item Pair with this command, not with the script. The script stops each TV command after 20 seconds, which can cut off the pairing.
+  \item Keep \code{-p}. Without it, the key is saved in the current folder and the script won't find it.
+  \item Never commit \code{\textasciitilde/.aiopylgtv.sqlite}. It holds the key that controls the TV.
+\end{itemize}
+
+\Needspace*{11\baselineskip}
+\step{5. Save the TV's MAC address}
+The script needs it to turn the TV on. With the TV on, run:
+\begin{term}
+ping -c1 192.168.0.12 >/dev/null
+ip neigh show 192.168.0.12 | awk '{print $5; exit}' > ~/.config/lg-pc-mode/tv-mac
+cat ~/.config/lg-pc-mode/tv-mac
+\end{term}
+It should print one address like \code{aa:bb:cc:dd:ee:ff}. Never commit this file. Redo this step if the TV moves between Wi-Fi and cable, since each has its own address.
+
+\Needspace*{11\baselineskip}
+\step{6. Test the script}
+\begin{term}
+~/.local/bin/lg-pc-mode.fish --take-over
+\end{term}
+It should print these lines, and the TV's source list should show the input as ``PC'':
+\begin{term}
+lg-pc-mode: TV is on and showing HDMI 2 after 1s
+lg-pc-mode: HDMI 2 is labelled PC after 2s
+\end{term}
+The seconds vary. Without \code{-{}-take-over}, the script only sets PC mode and leaves the power and input alone.
+
+\Needspace*{14\baselineskip}
+\step{7. Run it at boot and after sleep}
+The first service is a user service. It's early enough because the PC logs in automatically. With a password at login, it would only run after you log in.
+
+The second service has the username \code{christian} on three lines. Change it first if yours is different.
+\begin{term}
+cp lg-pc-mode.service ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable lg-pc-mode.service
+
+sudo cp lg-pc-mode-resume.service /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable lg-pc-mode-resume.service
+\end{term}
+
+\Needspace*{8\baselineskip}
+\step{If it doesn't work}
+\begin{term}
+# log from boot, then log from waking up
+journalctl --user -u lg-pc-mode -b
+journalctl -u lg-pc-mode-resume -b
+\end{term}
+\begin{itemize}
+  \item \textbf{It takes a while:} the script keeps trying for 2 minutes. The seconds in the log are the time until the script could confirm the change over the network. The picture can appear earlier.
+  \item \textbf{The TV doesn't turn on:} check the setting from step 1 and the address in \code{tv-mac}. If the log says \code{no MAC address}, redo step 5.
+  \item \textbf{\code{403 ... blacklisted certificate}:} the TV rejects the signed manifest built into bscpylgtv. Check that the command has \code{-m} with the unsigned manifest.
+  \item \textbf{The script gives up:} run the command from step 4 to see the real error. If the TV asks to pair, accept it.
+\end{itemize}
+To undo the name and icon (this doesn't clear the hidden PC flag):
+\begin{term}
+~/.local/bin/bscpylgtvcommand -p ~/.aiopylgtv.sqlite \
+  -m ~/.config/lg-pc-mode/manifest-unsigned.json 192.168.0.12 \
+  set_device_info_luna HDMI_2 HDMI_2 "HDMI 2"
+\end{term}
+
+\clearpage
+\subsection{Desktop look \& feel}
+\label{sec:desktop}
+
+\step{1. Install the theme packages}
+\begin{term}
+pkg install aur klassy darkly kwin-effects-better-blur-dx
+pkg install aur plasma6-applets-panel-colorizer
+\end{term}
+Icons, cursor and fonts are installed by hand:
+\begin{itemize}
+  \item \textbf{Tela} icons: run \code{./install.sh} from \url{https://github.com/vinceliuice/Tela-icon-theme}. It installs to \url{~/.local/share/icons/}.
+  \item \textbf{Bibata-Modern-Classic} cursor: from \url{https://github.com/ful1e5/Bibata_Cursor}, unpacked to \url{~/.icons/}.
+  \item \textbf{Figtree} (Google Fonts) and \textbf{DejaVuSansM Nerd Font} (\url{https://www.nerdfonts.com}): copy the font files to \url{~/.local/share/fonts/}, then run \code{fc-cache -fv}.
+\end{itemize}
+
+\step{2. Choose the theme}
+In \textbf{System Settings}. If you apply a global theme, do it first, because it can overwrite the other choices.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.6cm}X@{}}
+\rowcolor{panelgray} Global theme & Klassy Dark, bottom panel \\
+Colors & KlassyDark\_Darkly \\
+\rowcolor{panelgray} Application style & Darkly \\
+Plasma style & CachyOS-Nord-round \\
+\rowcolor{panelgray} Window decorations & Klassy. The Catppuccin Mocha preset is in \code{\textasciitilde/.config/klassy/} \\
+Icons & Tela \\
+\rowcolor{panelgray} Cursor & Bibata-Modern-Classic, size 32 \\
+Splash screen & archsimpleblue \\
+\rowcolor{panelgray} System sounds & FreeDesktop \\
+Fonts & Figtree 13. Fixed width: DejaVuSansM Nerd Font Mono 13 \\
+\end{tabularx}
+\end{center}
+
+\step{3. Virtual desktops and effects}
+\begin{itemize}
+  \item Four desktops in one row: \textbf{Terminal}, \textbf{Videos}, \textbf{Gaming}, \textbf{Miscellaneous}.
+  \item Desktop effects on: \textbf{Better Blur DX}, \textbf{Dim Inactive}, \textbf{Wobbly Windows}. Turn the standard \textbf{Blur} off, since Better Blur replaces it.
+  \item KWin scripts on: \textbf{minimizeall}, \textbf{LogoutPromptAll}, \textbf{Desktop Change OSD}.
+\end{itemize}
+
+\step{4. Screen edges}
+Under \textbf{Screen Edges}, set the activation delay to \textbf{0\,ms} and the reactivation delay to \textbf{250\,ms}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.6cm}X@{}}
+\rowcolor{panelgray} Left edge & Overview \\
+Bottom left corner & LogoutPromptAll (shut down, sleep, restart, log out) \\
+\rowcolor{panelgray} Bottom right corner & minimizeall \\
+\end{tabularx}
+\end{center}
+
+\Needspace*{13\baselineskip}
+\step{5. Widgets}
+Two are my own. The Devialet installer also sets up its background service:
+\begin{term}
+cd /mnt/media/github/own/pager-kde
+kpackagetool6 -t Plasma/Applet -i package
+
+cd /mnt/media/github/own/devialet-expert-remote-kde
+./install.sh
+\end{term}
+Get \textbf{Advanced Weather Widget} from Add Widgets \(\to\) Get New Widgets.
+
+\Needspace*{12\baselineskip}
+\step{6. Panels}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.1cm}XX@{}}
+\rowcolor{cachyteal} & \color{white}\bfseries Top panel & \color{white}\bfseries Bottom dock \\
+Left to right & Pager \(\cdot\) spacer \(\cdot\) Digital Clock \(\cdot\) spacer \(\cdot\) Panel Colorizer \(\cdot\) Devialet Remote \(\cdot\) Advanced Weather Widget \(\cdot\) System Tray & Icons-Only Task Manager \(\cdot\) separator \(\cdot\) Panel Colorizer \\
+\rowcolor{panelgray} Height & 36 & 70 \\
+Floating & no & yes \\
+\rowcolor{panelgray} Visibility & always visible & dodge windows \\
+Panel Colorizer & Presets Autoloading on: Maximized window = \textbf{Black}, Normal = \textbf{Transparent} & Preset \textbf{Sleek}, no autoloading \\
+\end{tabularx}
+\end{center}
+
+\step{7. System tray icons (Tela with Breeze)}
+Run this again after each Tela update, since the update replaces the icons:
+\begin{term}
+tar --warning=no-unknown-keyword -C /tmp \
+  -xf $REPO/icons/tela-system-tray-icons/tela-breeze-system-tray-merge.tar.gz
+
+# general status icons
+cp -a --remove-destination /tmp/tela-breeze-symbolic-status-merged/. \
+  ~/.local/share/icons/Tela/symbolic/status/
+
+# volume and microphone icons, for every Tela theme in your home folder
+bash /tmp/tela-audio-system-tray-fix/install.sh
+systemctl --user restart plasma-plasmashell.service
+\end{term}
+The original Tela status icons are in \code{status\_backup\_original\_tela.zip}, in the same folder.
+
+\step{8. Dock icons}
+The icons are in \url{/mnt/media/Pictures/icons/dock/}, with a copy in \code{linux-backup/icons/dock/}.
+\begin{itemize}
+  \item \textbf{Web apps:} in \url{~/.local/share/applications/}, edit each \code{brave-*.desktop} file and give the full path, for example:
+\begin{term}
+Icon=/mnt/media/Pictures/icons/dock/whatsapp.svg
+\end{term}
+  \item \textbf{Other apps:} replace the file with the same name in \url{~/.local/share/icons/Tela/scalable@2x/apps/}. The dock reads that folder, not \code{scalable/apps/}.
+\end{itemize}
+Then refresh Plasma:
+\begin{term}
+kbuildsycoca6 --noincremental
+systemctl --user restart plasma-plasmashell.service
+\end{term}
+If an icon still doesn't change, unpin the app from the dock and pin it again.
+
+\subsection{Keyboard, mouse \& region}
+
+\step{1. OpenLogi (MX Keys Mini, MX Master 4)}
+\begin{term}
+pkg install aur openlogi-bin
+\end{term}
+The restored config has these settings:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{3.1cm}p{5.6cm}X@{}}
+\rowcolor{panelgray} MX Keys Mini & Screen Capture key (Fn+F8) & Screenshot \\
+ & Dictation key & Mission Control (Overview) \\
+\rowcolor{panelgray} MX Master 4 & Haptic panel & Screenshot \\
+ & Gesture button & Mission Control (Overview) \\
+\rowcolor{panelgray} & DPI & 1200 \\
+\end{tabularx}
+\end{center}
+\begin{warn}
+\textbf{Keep vertical scroll sensitivity at 14, the default.} Other values make Overview skip desktops, or jump two at a time, when you scroll.
+\end{warn}
+
+\step{2. Spectacle}
+\begin{enumerate}
+  \item Under \textbf{General}, set \textbf{After taking a screenshot} to \textbf{Copy image to clipboard}.
+  \item Under \textbf{General}, enable \textbf{Accept on click-and-release} for rectangular regions.
+  \item Under \textbf{Shortcuts}, set \textbf{Capture rectangular region} to \textbf{Print}, and \textbf{Launch Spectacle} to \textbf{Ctrl+Alt+Shift+P}.
+\end{enumerate}
+\begin{tip}
+Result: press \textbf{Fn+F8}, click, drag and release. The screenshot is on your clipboard.
+\end{tip}
+
+\step{3. Region and special characters}
+In \textbf{Region \& Language}, set the formats to \textbf{English (Sweden)}. This gives English text with Swedish dates and metric units.
+
+Plasma's on-screen keyboard lets you hold a key to pick characters such as â and ë:
+\begin{term}
+pkg install standard plasma-keyboard
+\end{term}
+\begin{enumerate}
+  \item In System Settings \(\to\) \textbf{Virtual Keyboard}, choose \textbf{Plasma Keyboard}.
+  \item In \textbf{On-Screen Keyboard}, add \textbf{Swedish} and \textbf{American English}, and turn off \textbf{Auto-Capitalization}.
+  \item Enable \textbf{Show popup when holding key}, with a hold delay of \textbf{500\,ms}.
+\end{enumerate}
+
+\Needspace*{14\baselineskip}
+\subsection{Applications}
+
+\step{1. Terminal tools}
+\begin{term}
+pkg install standard fastfetch btop foot pacman-contrib
+pkg install aur topgrade
+topgrade --dry-run
+\end{term}
+The dry run shows what topgrade would do, without changing anything. Fresh, installed earlier, is also the diff tool for \code{.pacnew} files, through \code{DIFFPROG} in \code{config.fish}.
+
+\step{2. Desktop applications}
+\begin{term}
+pkg install standard brave-origin-bin mpv kate meld qbittorrent retroarch
+pkg install standard spotify-launcher claude-desktop chatgpt-desktop
+pkg install aur mailcraft roon-proton
+\end{term}
+\begin{itemize}
+  \item \textbf{Spotify:} turn on lossless quality in its settings.
+  \item \textbf{qBittorrent:} turn on View \(\to\) Search Engine, then Search plugins \(\to\) Check for updates.
+  \item \textbf{ArtCraft apps:} these are moving from the AUR to CachyOS's own repo. Check with \code{pkg search} where each one is.
+  \item \textbf{Upscayl (command line):} installed by hand in \url{~/.local/opt/upscayl}, so neither \code{pkg} nor topgrade updates it, and it has to be downloaded again after a reinstall.
+\end{itemize}
+
+\step{3. Web apps}
+Open each site in Brave Origin and install it as an app: \textbf{Dropbox}, \textbf{GitHub}, \textbf{Netflix}, \textbf{WhatsApp}.
+
+\step{4. Qobuz purchases as AIFF}
+In the browser, Qobuz only offers FLAC. This script converts a folder or \code{.zip} to AIFF without loss, and keeps the common tags:
+\begin{term}
+pkg install standard ffmpeg unzip
+fish "$REPO/fish scripts/flac2aiff.fish" /path/to/flac-folder /path/to/output-folder
+\end{term}
+
+\clearpage
+\subsection{mpv extras}
+\label{sec:mpv}
+
+\step{1. Seekbar previews (thumbfast)}
+The settings were restored in section \ref{sec:configs}, but the script comes from its own repo:
+\begin{term}
+cp /mnt/media/github/external/thumbfast/thumbfast.lua ~/.config/mpv/scripts/
+\end{term}
+Versions the restored settings were tested with: ModernZ \code{v0.3.3-2-g579897e} and thumbfast commit \code{0f711de}.
+
+\step{2. Thin ModernZ icons}
+ModernZ is mpv's on-screen controller. This puts my own icons into its icon font. Check that \code{modernz.conf} has \code{jump\_icon\_number=no}. Otherwise the numbered jump icons are used.
+\begin{term}
+pkg install standard fontforge
+cd /mnt/media/github/external/ModernZ
+git switch custom-icons
+fontforge -lang=py -script modernz-custom-icons/patch-icons.py
+\end{term}
+The script also copies the finished font to \url{~/.config/mpv/fonts/}. Restart mpv to see the icons.
+
+\textbf{With a new clone of ModernZ}, create the branch and copy the icons in first. The branch is local only, since the repo isn't mine:
+\begin{term}
+git switch -c custom-icons
+cp -r $REPO/icons/mpv-modernz-custom-icons modernz-custom-icons
+fontforge -lang=py -script modernz-custom-icons/patch-icons.py
+git add --all
+git commit -m "feat(icons): Added custom icons for OSC"
+\end{term}
+
+\textbf{After a ModernZ update}, move the branch on top of the new version and patch again:
+\begin{term}
+git switch main && git pull
+git switch custom-icons
+git rebase main
+
+# only if the rebase stops on a conflict
+git add --all
+git rebase --continue
+
+fontforge -lang=py -script modernz-custom-icons/patch-icons.py
+git add --all
+git commit -m "chore(icons): Re-patch custom icons for ModernZ <version>"
+\end{term}
+\begin{itemize}
+  \item The script should start from ModernZ's original font, not one that is already patched.
+  \item To skip an icon, delete its SVG in \code{modernz-custom-icons/material/}.
+  \item To redraw the icons, change \code{W} (line thickness) in \code{make-icons.py}. It needs \code{shapely}.
+  \item To go back, run \code{git switch main} and copy the original \code{modernz-icons.ttf} to \url{~/.config/mpv/fonts/}.
+\end{itemize}
+
+\Needspace*{14\baselineskip}
+\step{3. Mouse wheel controls the Devialet amplifier}
+With \code{devialet-volume.lua}, scrolling over an mpv window changes the amplifier's volume instead of mpv's own. It was restored with the mpv folder. It needs \code{devialet-ctl} and the background service, both from the Devialet widget's installer in section \ref{sec:desktop}.
+
+Settings in \url{~/.config/mpv/script-opts/devialet-volume.conf}. Restart mpv after a change:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily\small}p{4.3cm}p{1.6cm}X@{}}
+\rowcolor{cachyteal}\color{white}\normalfont\bfseries Setting & \color{white}\bfseries Default & \color{white}\bfseries Meaning \\
+step\_db & 1.0 & dB per wheel step \\
+\rowcolor{panelgray} follow\_widget\_limits & yes & use the volume ceiling and floor set in the Plasma widget \\
+hard\_limit\_db & \(-10\) & ceiling when the widget's settings can't be read. Keep it at a safe level \\
+\rowcolor{panelgray} floor\_db & \(-45\) & floor when the widget's settings can't be read. My config uses \(-50\) \\
+unmute\_on\_scroll & yes & scrolling while muted unmutes first \\
+\rowcolor{panelgray} min\_interval\_ms & 40 & shortest time between two commands to the amplifier \\
+resync\_after\_s & 1.5 & pause before the volume is read from the amplifier again \\
+\rowcolor{panelgray} osd\_mode & widget & where the volume is shown: \code{widget}, \code{mpv} or \code{widget\_mpv}. With \code{native}, the script is off and scrolling changes mpv's own volume \\
+osd\_duration\_s & 1.0 & how long mpv shows the volume \\
+\end{tabularx}
+\end{center}
+\begin{itemize}
+  \item \code{input.conf} needs no change. If it has its own wheel lines, replace them with:
+\begin{term}
+WHEEL_UP    script-binding devialet-volume/up
+WHEEL_DOWN  script-binding devialet-volume/down
+\end{term}
+  \item If the amplifier can't be reached, mpv shows the reason on screen. For more detail, start mpv from a terminal with \code{mpv -v}.
+\end{itemize}
+
+\subsection{Clean up}
+When everything is restored, remove the two shortcuts from section \ref{sec:drives}:
+\begin{term}
+set -e -U REPO CFG
+\end{term}
+
+\clearpage
+% =========================================================
+\section*{Final checklist}
+\phantomsection\addcontentsline{toc}{section}{Final checklist}
+
+\begin{multicols}{2}
+\begin{itemize}[itemsep=4pt, label=\(\square\), leftmargin=1.6em]
+\raggedright
+\item Root (\(\sim\)100\,GB, Btrfs) and boot (4\,GB, FAT32) created
+\item Limine starts CachyOS and lists snapshots
+\item \code{cachy-update} run, rebooted cleanly
+\item Snapper keeps 30 snapshots, only cleanup enabled
+\item \code{/mnt/media}, \code{/mnt/games}, \code{/mnt/media2}, \code{/mnt/roon} mounted
+\item \code{pkg} works
+\item Hostname is \textbf{ekmanch}
+\item ufw on, incoming denied, ports set for Devialet and qBittorrent
+\item CachyOS Hello tweaks on, mirrors ranked
+\item Gaming packages installed
+\item Display: 4K, 120\,Hz, 200\%, HDR, VRR
+\item Xbox controller and earbuds paired
+\item Configs restored, shader cache on \code{/mnt/games}
+\item \code{pw-top} shows 48\,kHz on HDMI
+\item \code{gpu-awake} running, pacman hooks installed
+\item Limine theme lines added
+\item TV switches to the PC at boot and after sleep, and lists the input as ``PC''
+\item Theme, icons, cursor and fonts set
+\item Four desktops and three screen edges set
+\item Pager, Devialet and weather widgets on the top panel
+\item Dock and tray icons replaced
+\item mpv: seekbar previews, thin icons, wheel volume
+\item OpenLogi scroll sensitivity is 14
+\item Fn+F8 copies a screenshot
+\item Formats are English (Sweden)
+\item Applications and web apps installed
+\end{itemize}
+\end{multicols}
+
+\end{document}
