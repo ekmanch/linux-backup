@@ -1,0 +1,53 @@
+#!/bin/bash
+# Keeps the NVIDIA GPU at a minimum clock while the desktop is in use, so that
+# the first virtual desktop switch after a pause does not stutter. While the
+# screen is locked, or nobody is logged in, the clocks are automatic again.
+# Run by gpu-awake.service.
+
+MIN_CORE=1200 MAX_CORE=3105   # MHz; the maximums are the card's own
+MIN_MEM=5001 MAX_MEM=10501
+
+state=
+
+awake() {
+    [ "$state" = awake ] && return
+    # Try again at the next event if the driver refuses.
+    nvidia-smi -lmc "$MIN_MEM,$MAX_MEM" >/dev/null &&
+        nvidia-smi -lgc "$MIN_CORE,$MAX_CORE" >/dev/null || return
+    state=awake
+    echo "desktop in use: minimum clocks set"
+}
+
+relax() {
+    [ "$state" = relaxed ] && return
+    nvidia-smi -rgc >/dev/null
+    nvidia-smi -rmc >/dev/null
+    state=relaxed
+    echo "desktop not in use: clocks automatic"
+}
+
+in_use() {
+    local id
+    for id in $(loginctl list-sessions --no-legend | awk '{print $1}'); do
+        [ "$(loginctl show-session "$id" -p Class -p Type -p Active -p LockedHint 2>/dev/null | sort | paste -sd,)" \
+            = "Active=yes,Class=user,LockedHint=no,Type=wayland" ] && return 0
+    done
+    return 1
+}
+
+update() { if in_use; then awake; else relax; fi; }
+
+trap 'state=; relax; exit 0' TERM INT
+
+# logind announces locking, logins and sleep; nothing is polled.
+exec 3< <(exec gdbus monitor --system --dest org.freedesktop.login1)
+update
+while read -r line <&3; do
+    case $line in
+        *PrepareForSleep*true*) relax ;;
+        *PrepareForSleep*false*) state=; update ;;   # the driver may forget over sleep
+        *LockedHint* | *"'Active'"* | *SessionNew* | *SessionRemoved*) update ;;
+    esac
+done
+state=; relax
+exit 1   # the monitor ended; let systemd start again

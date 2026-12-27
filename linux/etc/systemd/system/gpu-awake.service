@@ -1,0 +1,11 @@
+[Unit]
+Description=Keep the GPU at a minimum clock while the desktop is in use
+After=systemd-logind.service
+
+[Service]
+ExecStart=/usr/local/bin/gpu-awake
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
