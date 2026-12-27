@@ -1,0 +1,16 @@
+# Workaround for pacman bug https://gitlab.archlinux.org/pacman/pacman/-/issues/297
+# Transactions with nothing to download (every AUR install) leave an empty
+# download-XXXXXX directory in the cache, which makes "pacman -Scc" fail.
+# Delete this hook once the bug is fixed upstream.
+
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Operation = Remove
+Type = Package
+Target = *
+
+[Action]
+Description = Removing empty download directories from the package cache...
+When = PostTransaction
+Exec = /usr/bin/find /var/cache/pacman/pkg -mindepth 1 -maxdepth 1 -type d -name download-* -empty -delete

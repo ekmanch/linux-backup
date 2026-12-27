@@ -1,0 +1,11 @@
+# Cargo never deletes from a project's target/ folder, and a new compiler
+# cannot use what the one before it built. Empty them when rust changes.
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = rust
+
+[Action]
+Description = Emptying cargo's target folders built by the old compiler...
+When = PostTransaction
+Exec = /etc/pacman.d/scripts/rust-clean-targets

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Run by rust-clean-targets.hook after the rust package is upgraded.
+# Removes cargo's target/ folders of the projects under ROOT: only a folder
+# named "target" that sits beside a Cargo.toml and holds cargo's own
+# CACHEDIR.TAG. Never fails the pacman transaction.
+ROOT=/mnt/media/github/own
+
+[ -d "$ROOT" ] || exit 0
+find "$ROOT" -maxdepth 3 -xdev -type d -name target 2>/dev/null | while read -r dir; do
+    [ -L "$dir" ] && continue
+    [ -f "$dir/../Cargo.toml" ] || continue
+    grep -qs 'created by cargo' "$dir/CACHEDIR.TAG" || continue
+    size=$(du -sh "$dir" 2>/dev/null | cut -f1)
+    rm -rf --one-file-system "$dir" && echo "removed $dir ($size)"
+done
+exit 0
