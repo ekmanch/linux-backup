@@ -1,0 +1,15 @@
+NAME        MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+zram0       253:0    0 30,5G  0 disk [SWAP]
+nvme1n1     259:0    0  1,8T  0 disk 
+├─nvme1n1p1 259:2    0 1000G  0 part /mnt/games
+└─nvme1n1p2 259:4    0  863G  0 part /mnt/media2
+nvme0n1     259:1    0  1,8T  0 disk 
+├─nvme0n1p1 259:3    0    4G  0 part /boot
+├─nvme0n1p2 259:5    0  100G  0 part /home
+│                                    /root
+│                                    /var/cache
+│                                    /var/log
+│                                    /srv
+│                                    /var/tmp
+│                                    /
+└─nvme0n1p3 259:6    0  1,7T  0 part /mnt/media

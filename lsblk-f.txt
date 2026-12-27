@@ -1,0 +1,15 @@
+NAME        FSTYPE FSVER LABEL  UUID                                 FSAVAIL FSUSE% MOUNTPOINTS
+zram0       swap   1     zram0  8a12b56e-ac5b-4de7-9dae-df97a4dd3dca                [SWAP]
+nvme1n1                                                                             
+├─nvme1n1p1 ext4   1.0   games  987d48e4-0075-4488-9bcd-5f2abfc729b9  444,8G    50% /mnt/games
+└─nvme1n1p2 ext4   1.0   media2 1d1f84d8-29b9-4ca4-ad5d-1104a65d616f  443,8G    43% /mnt/media2
+nvme0n1                                                                             
+├─nvme0n1p1 vfat   FAT32        42E2-4E33                               2,8G    30% /boot
+├─nvme0n1p2 btrfs        /      24795045-be41-4262-867a-16b22235c919   31,7G    65% /home
+│                                                                                   /root
+│                                                                                   /var/cache
+│                                                                                   /var/log
+│                                                                                   /srv
+│                                                                                   /var/tmp
+│                                                                                   /
+└─nvme0n1p3 ext4   1.0   media  5efb7b82-3a0e-438e-a838-347732f22526  134,1G    87% /mnt/media
