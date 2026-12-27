@@ -1,0 +1,544 @@
+{
+  "standard": {
+    "viewBox": "0 0 512 512",
+    "circle": {
+      "cx": 256,
+      "cy": 256,
+      "r": 216
+    },
+    "glyph_area": [
+      128,
+      384
+    ],
+    "metadata": "none",
+    "exceptions": {
+      "traced-engraving": "Traced brand engravings (potrace of the app's own logo, 2x supersampled) may fill the whole circle and are exempt from glyph_area and the small-file expectation (450-750 KB is fine). Qt-safe rules: no clipPath (Qt SVG ignores it) - the circle crop is baked into the geometry; no single <path> over ~30000 elements (Qt truncates above 32767; a cubic counts as 3, so keep each band under ~9000 segments) - trace in horizontal bands with a 1 px overlap. Re-trace from the source PNG rather than hand-editing."
+    }
+  },
+  "icons": [
+    {
+      "app": "ArtCraft Launcher",
+      "type": "native",
+      "files": [
+        {
+          "file": "ai.storyteller.artcraft-launcher.svg",
+          "background": "#4e7bfb",
+          "glyph": [
+            "#f7f1e7",
+            "#0a0a0a"
+          ],
+          "style": "traced-engraving",
+          "note": "Artcraft; stag engraving (source art made in ChatGPT, no official logo used), 33% scale (~790 KB), traced at 3x; placed so the source's cut-off body edges fall outside the circle, antler tips trimmed; background is the launcher's own blue"
+        }
+      ]
+    },
+    {
+      "app": "Avanza",
+      "type": "pwa",
+      "files": [
+        {
+          "file": "avanza.svg",
+          "background": "#ffffff",
+          "glyph": "#00c281"
+        }
+      ]
+    },
+    {
+      "app": "Brave",
+      "type": "native",
+      "files": [
+        {
+          "file": "brave.svg",
+          "background": {
+            "gradient": [
+              "#c98d2e",
+              "#f3cf78"
+            ]
+          },
+          "glyph": "#3a2410"
+        }
+      ]
+    },
+    {
+      "app": "ChatGPT",
+      "type": "pwa",
+      "files": [
+        {
+          "file": "chatgpt.svg",
+          "background": "#ffffff",
+          "glyph": "#000000",
+          "note": "OpenAI knot traced (potrace, 8x upsampled) from the PWA's 256 px icon; glyph spans 128-384"
+        }
+      ]
+    },
+    {
+      "app": "Claude",
+      "type": "pwa",
+      "files": [
+        {
+          "file": "Claude-circle.svg",
+          "background": "#ffffff",
+          "glyph": "#000000"
+        },
+        {
+          "file": "Claude-circle_alternate.svg",
+          "background": "#ffffff",
+          "glyph": "#000000",
+          "note": "slightly bolder glyph (stroked outline)"
+        }
+      ]
+    },
+    {
+      "app": "Claude Desktop",
+      "type": "native",
+      "files": [
+        {
+          "file": "claude-desktop.svg",
+          "background": {
+            "gradient": [
+              "#d4643f",
+              "#dc7a5a"
+            ]
+          },
+          "glyph": "#fff8f5",
+          "note": "Claude desktop app; 12-ray spark with soft centre glow (radialGradient), rounded-cap stroked lines"
+        }
+      ]
+    },
+    {
+      "app": "Deckcraft",
+      "type": "native",
+      "files": [
+        {
+          "file": "ai.storyteller.deckcraft.svg",
+          "background": "#f26b1d",
+          "glyph": [
+            "#efe9dc",
+            "#0b0b0b",
+            "#f26b1d"
+          ],
+          "note": "Artcraft; easel with bar chart"
+        }
+      ]
+    },
+    {
+      "app": "Dolphin",
+      "type": "native",
+      "files": [
+        {
+          "file": "dolphin-round-blue.svg",
+          "background": {
+            "gradient": [
+              "#1c3f7a",
+              "#4c9be8"
+            ]
+          },
+          "glyph": "#ffffff"
+        }
+      ]
+    },
+    {
+      "app": "Dropbox",
+      "type": "pwa",
+      "files": [
+        {
+          "file": "dropbox.svg",
+          "background": {
+            "gradient": [
+              "#0f4d8f",
+              "#4a9ff0"
+            ]
+          },
+          "glyph": "#ffffff"
+        }
+      ]
+    },
+    {
+      "app": "Figcraft",
+      "type": "native",
+      "files": [
+        {
+          "file": "ai.storyteller.figcraft.svg",
+          "background": "#02da96",
+          "glyph": [
+            "#efe9dc",
+            "#0b0b0b"
+          ],
+          "style": "traced-engraving",
+          "note": "Artcraft; chameleon engraving, 82% scale (~730 KB); artwork beyond the original icon's edges extended by mirroring so it runs flush into the circle; green gaps between limbs and in the tail spiral kept; tail exits the circle at the lower left"
+        }
+      ]
+    },
+    {
+      "app": "foot",
+      "type": "native",
+      "files": [
+        {
+          "file": "foot.svg",
+          "background": {
+            "gradient": [
+              "#000000",
+              "#2c333d"
+            ]
+          },
+          "glyph": "#f6e390"
+        }
+      ]
+    },
+    {
+      "app": "GitHub",
+      "type": null,
+      "files": [
+        {
+          "file": "github-round-alternative.svg",
+          "background": {
+            "gradient": [
+              "#000000",
+              "#2c333d"
+            ]
+          },
+          "glyph": "#ffffff",
+          "note": "Octocat face on dark"
+        },
+        {
+          "file": "github-round.svg",
+          "background": "#ffffff",
+          "glyph": [
+            "#000000",
+            "#2c333d"
+          ],
+          "note": "Octocat silhouette on white"
+        }
+      ]
+    },
+    {
+      "app": "Gmail",
+      "type": null,
+      "files": [
+        {
+          "file": "gmail_dock_icon.svg",
+          "background": "#ffffff",
+          "glyph": [
+            "#4285f4",
+            "#34a853",
+            "#fbbc04",
+            "#ea4335",
+            "#c5221f"
+          ]
+        }
+      ]
+    },
+    {
+      "app": "Gridcraft",
+      "type": "native",
+      "files": [
+        {
+          "file": "ai.storyteller.gridcraft.svg",
+          "background": "#1f9d55",
+          "glyph": [
+            "#efe9dc",
+            "#0b0b0b",
+            "#1f9d55"
+          ],
+          "note": "Artcraft; spreadsheet tilted -5deg (rotation baked into coordinates)"
+        }
+      ]
+    },
+    {
+      "app": "Konsole",
+      "type": "native",
+      "files": [
+        {
+          "file": "terminal-round.svg",
+          "background": {
+            "gradient": [
+              "#000000",
+              "#2c333d"
+            ]
+          },
+          "glyph": "#ffffff",
+          "note": "gradient background"
+        },
+        {
+          "file": "terminal-round_alternative.svg",
+          "background": "#000000",
+          "glyph": "#ffffff",
+          "note": "flat black background"
+        }
+      ]
+    },
+    {
+      "app": "Mailcraft",
+      "type": "native",
+      "files": [
+        {
+          "file": "io.github.billsecond.mailcraft.svg",
+          "background": {
+            "gradient": [
+              "#0b4fdb",
+              "#3fa2f7"
+            ]
+          },
+          "glyph": [
+            "#1d5bd6",
+            "#a6e8ff",
+            "#3b97ee",
+            "#c3d8fb",
+            "#7c96ee"
+          ],
+          "note": "calendar-envelope over two tilted translucent cards; glossy gradients on cards, header and rings; envelope bands outlined in light blue"
+        }
+      ]
+    },
+    {
+      "app": "mpv",
+      "type": "native",
+      "files": [
+        {
+          "file": "mpv_purple_round.svg",
+          "background": "#864d96",
+          "glyph": [
+            "#ffffff",
+            "#000000"
+          ],
+          "note": "purple"
+        },
+        {
+          "file": "mpv_round_blue.svg",
+          "background": "#698bcf",
+          "glyph": [
+            "#ffffff",
+            "#000000"
+          ],
+          "note": "blue"
+        },
+        {
+          "file": "mpv_round_green.svg",
+          "background": "#6cce86",
+          "glyph": [
+            "#ffffff",
+            "#000000"
+          ],
+          "note": "green"
+        }
+      ]
+    },
+    {
+      "app": "Netflix",
+      "type": "pwa",
+      "files": [
+        {
+          "file": "Netflix_icon_rounded.svg",
+          "background": {
+            "gradient": [
+              "#000000",
+              "#2e2e2e"
+            ]
+          },
+          "glyph": [
+            "#b1060f",
+            "#e50914"
+          ],
+          "note": "gradient background"
+        },
+        {
+          "file": "Netflix_icon_rounded_alternate_1.svg",
+          "background": "#000000",
+          "glyph": [
+            "#000000",
+            "#b1060f",
+            "#e50914"
+          ],
+          "note": "flat black background"
+        }
+      ]
+    },
+    {
+      "app": "Pdfcraft",
+      "type": "native",
+      "files": [
+        {
+          "file": "ai.storyteller.pdfcraft.svg",
+          "background": "#b70228",
+          "glyph": [
+            "#efe9dc",
+            "#0b0b0b"
+          ],
+          "style": "traced-engraving",
+          "note": "Artcraft; lion engraving, 92% scale (~470 KB)"
+        }
+      ]
+    },
+    {
+      "app": "Photocraft",
+      "type": "native",
+      "files": [
+        {
+          "file": "ai.storyteller.photocraft.svg",
+          "background": "#2f7bf5",
+          "glyph": [
+            "#efe9dc",
+            "#0b0b0b"
+          ],
+          "style": "traced-engraving",
+          "note": "Artcraft; nine-tailed fox engraving, 74.5% scale (~430 KB), traced at 2x from the package's own scalable SVG; scaled so ears, tails and paws all sit inside the circle; black ink in two bands"
+        }
+      ]
+    },
+    {
+      "app": "Proton Mail",
+      "type": "native",
+      "files": [
+        {
+          "file": "proton-mail-circle.svg",
+          "background": "#f0f0f0",
+          "glyph": [
+            "#b7a4f1",
+            "#6841df"
+          ]
+        }
+      ]
+    },
+    {
+      "app": "qBittorrent",
+      "type": "native",
+      "files": [
+        {
+          "file": "qbittorrent.svg",
+          "background": {
+            "gradient": [
+              "#1c3f7a",
+              "#4c9be8"
+            ]
+          },
+          "glyph": "#ffffff"
+        }
+      ]
+    },
+    {
+      "app": "RetroArch",
+      "type": "native",
+      "files": [
+        {
+          "file": "retroarch-circle.svg",
+          "background": "#ffffff",
+          "glyph": "#000000"
+        }
+      ]
+    },
+    {
+      "app": "Roon",
+      "type": "native",
+      "files": [
+        {
+          "file": "roon-1-badge-circle.svg",
+          "background": {
+            "gradient": [
+              "#4a525f",
+              "#24292f"
+            ]
+          },
+          "glyph": "#ffffff",
+          "note": "dark grey"
+        },
+        {
+          "file": "roon-2-purple-circle.svg",
+          "background": {
+            "gradient": [
+              "#2d4174",
+              "#7d76e8"
+            ]
+          },
+          "glyph": "#ffffff",
+          "note": "purple"
+        },
+        {
+          "file": "roon-3-white-circle.svg",
+          "background": "#ffffff",
+          "glyph": "#000000",
+          "note": "white"
+        }
+      ]
+    },
+    {
+      "app": "Spotify",
+      "type": "native",
+      "files": [
+        {
+          "file": "spotify.svg",
+          "background": {
+            "gradient": [
+              "#0e7a36",
+              "#5df393"
+            ]
+          },
+          "glyph": "#191414"
+        }
+      ]
+    },
+    {
+      "app": "Steam",
+      "type": "native",
+      "files": [
+        {
+          "file": "steam.svg",
+          "background": {
+            "gradient": [
+              "#0a1935",
+              "#2255b6"
+            ]
+          },
+          "glyph": "#ffffff"
+        }
+      ]
+    },
+    {
+      "app": "Vectorcraft",
+      "type": "native",
+      "files": [
+        {
+          "file": "ai.storyteller.vectorcraft.svg",
+          "background": "#e8573f",
+          "glyph": [
+            "#efe9dc",
+            "#0b0b0b"
+          ],
+          "style": "traced-engraving",
+          "note": "Artcraft; dragon engraving, 88% scale (~515 KB); wing and body cut by the circle"
+        }
+      ]
+    },
+    {
+      "app": "WhatsApp",
+      "type": "pwa",
+      "files": [
+        {
+          "file": "whatsapp.svg",
+          "background": {
+            "gradient": [
+              "#1f6e37",
+              "#83d695"
+            ]
+          },
+          "glyph": "#ffffff",
+          "note": "speech-bubble outline instead of plain circle"
+        }
+      ]
+    },
+    {
+      "app": "Wordcraft",
+      "type": "native",
+      "files": [
+        {
+          "file": "ai.storyteller.wordcraft.svg",
+          "background": "#3b5bdb",
+          "glyph": [
+            "#efe9dc",
+            "#0b0b0b"
+          ],
+          "note": "Artcraft; document tilted -4deg with pen"
+        }
+      ]
+    }
+  ]
+}

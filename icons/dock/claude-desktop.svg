@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#d4643f"/><stop offset="1" stop-color="#dc7a5a"/></linearGradient>
+<radialGradient id="glow" cx="256" cy="256" r="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#fff8f5"/><stop offset="1" stop-color="#fdf1ec" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="256" cy="256" r="216" fill="url(#bg)"/>
+<g stroke="#fff8f5" stroke-linecap="round">
+<line x1="277.9" y1="252.5" x2="375.7" y2="237" stroke-width="24"/>
+<line x1="270.9" y1="239.5" x2="336.5" y2="166.6" stroke-width="37"/>
+<line x1="259.1" y1="234" x2="273.5" y2="131.3" stroke-width="22"/>
+<line x1="245.9" y1="236.2" x2="191.6" y2="129.7" stroke-width="31"/>
+<line x1="237.6" y1="243.6" x2="144.9" y2="181.1" stroke-width="28"/>
+<line x1="233.8" y1="255.6" x2="117.9" y2="253.6" stroke-width="16"/>
+<line x1="237.2" y1="267.8" x2="149.2" y2="322.7" stroke-width="22"/>
+<line x1="243.6" y1="274.4" x2="182.4" y2="365.1" stroke-width="18"/>
+<line x1="253.7" y1="278.1" x2="242.5" y2="384" stroke-width="20"/>
+<line x1="266.8" y1="275.4" x2="314.3" y2="361.1" stroke-width="26"/>
+<line x1="272.2" y1="271.1" x2="349.5" y2="343.2" stroke-width="18"/>
+<line x1="277.5" y1="261.4" x2="378.2" y2="286.5" stroke-width="22"/>
+</g>
+<circle cx="256" cy="256" r="60" fill="url(#glow)"/>
+</svg>
