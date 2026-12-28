@@ -1,0 +1,37 @@
+[79173044-e9a3-4745-b7d0-5cfe0dcb70c1]
+Description=Settings for swayimg
+position=554,248
+positionrule=3
+size=903,635
+sizerule=3
+wmclass=swayimg
+wmclassmatch=1
+
+[General]
+Order=d5032529-0fe9-4358-9656-f1eb1fc0bc45,eec4df28-2c57-40a4-9d46-04f42ff90136,c6d9819a-2a34-42a8-9fd8-46b902604c30,79173044-e9a3-4745-b7d0-5cfe0dcb70c1
+
+[c6d9819a-2a34-42a8-9fd8-46b902604c30]
+Description=Window settings for Roon
+opacityactive=80
+opacityactiverule=2
+opacityinactive=80
+opacityinactiverule=2
+title=Roon
+titlematch=1
+wmclassmatch=2
+
+[d5032529-0fe9-4358-9656-f1eb1fc0bc45]
+Description=Settings for systemsettings
+opacityactive=70
+opacityactiverule=2
+opacityinactive=70
+opacityinactiverule=2
+wmclass=systemsettings
+wmclassmatch=1
+
+[eec4df28-2c57-40a4-9d46-04f42ff90136]
+Description=Settings for org.kde.dolphin
+opacityactiverule=2
+opacityinactiverule=2
+wmclass=org.kde.dolphin
+wmclassmatch=1
